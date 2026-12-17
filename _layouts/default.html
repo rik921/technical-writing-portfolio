@@ -2,6 +2,7 @@
 layout: base
 ---
 {% assign collection = site.data.projects | where: "key", page.project | first %}
+{% assign current_url = page.url | replace: 'index.html', '' %}
 <main id="main" class="shell doc-shell" tabindex="-1">
   <nav class="breadcrumb" aria-label="Breadcrumb">
     <a href="{{ '/' | relative_url }}#projects">Projects</a>
@@ -12,10 +13,20 @@ layout: base
     <span aria-hidden="true">/</span>
     <span aria-current="page">{{ page.title | escape }}</span>
   </nav>
-  <article class="document">
-    {{ content }}
-    {% if page.source %}
-      <p class="source-link"><a href="{{ site.repository_url }}/blob/main/{{ page.path }}">View this page’s Markdown source</a></p>
-    {% endif %}
-  </article>
+  <div class="doc-grid">
+    <article class="document">
+      {{ content }}
+      {% if page.source %}
+        <p class="source-link"><a href="{{ site.repository_url }}/blob/main/{{ page.path }}">View this page’s Markdown source</a></p>
+      {% endif %}
+    </article>
+    <aside class="doc-sidebar">
+      <nav aria-label="Documentation project navigation">
+        <h2>Documentation projects</h2>
+        {% for project in site.data.projects %}
+          <a href="{{ project.url | relative_url }}"{% if project.url == current_url %} aria-current="page"{% elsif project.key == page.project %} aria-current="location"{% endif %}>{{ project.title }}</a>
+        {% endfor %}
+      </nav>
+    </aside>
+  </div>
 </main>
