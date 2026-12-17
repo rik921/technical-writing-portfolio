@@ -1,14 +1,22 @@
 title: "Tathagata Chakrabarti | Technical Writer"
-description: "Technical Writing and Information Development Portfolio"
+description: "Docs-as-code, API, and enterprise software documentation by Tathagata Chakrabarti."
 url: "https://rik921.github.io"
 baseurl: "/technical-writing-portfolio"
-
+repository_url: "https://github.com/rik921/technical-writing-portfolio"
 markdown: kramdown
 highlighter: rouge
 
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - scripts
+  - vendor
+
 defaults:
   - scope:
-      path: "docs/markdown-documentation"
-      type: "pages"
+      path: docs
+      type: pages
     values:
       layout: default
+      source: true

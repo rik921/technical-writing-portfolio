@@ -1,0 +1,84 @@
+openapi: 3.0.3
+info:
+  title: CloudVault Upload Sessions
+  version: 1.0.0
+  description: Fictional API contract for an independent documentation sample.
+servers:
+  - url: https://api.cloudvault.example/v1
+paths:
+  /workspaces/{workspaceId}/uploads:
+    post:
+      operationId: createUploadSession
+      summary: Create an upload session
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: workspaceId
+          in: path
+          required: true
+          schema:
+            type: string
+          example: ws_123
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [fileName, sizeBytes]
+              properties:
+                fileName:
+                  type: string
+                  minLength: 1
+                  example: release-notes.pdf
+                sizeBytes:
+                  type: integer
+                  minimum: 1
+                  maximum: 104857600
+                  example: 24576
+      responses:
+        '201':
+          description: Upload session created
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [id, status, uploadUrl, expiresAt]
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+                    enum: [pending]
+                  uploadUrl:
+                    type: string
+                    format: uri
+                  expiresAt:
+                    type: string
+                    format: date-time
+              example:
+                id: upl_9g3
+                status: pending
+                uploadUrl: https://uploads.cloudvault.example/u/upl_9g3
+                expiresAt: '2026-12-17T10:15:00Z'
+        '400':
+          description: Invalid request body
+        '401':
+          description: Missing or invalid bearer token
+        '403':
+          description: Insufficient permission
+        '404':
+          description: Workspace not found
+        '429':
+          description: Rate limit exceeded
+          headers:
+            Retry-After:
+              description: Seconds to wait before retrying
+              schema:
+                type: integer
+                minimum: 1
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

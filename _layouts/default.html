@@ -1,74 +1,21 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>{{ page.title }} | Tathagata Chakrabarti</title>
-
-    <meta name="description"
-          content="Technical Writing and Markdown Documentation Portfolio">
-
-    <link rel="stylesheet"
-          href="{{ '/assets/css/style.css' | relative_url }}">
-</head>
-
-<body>
-
-<header class="navbar">
-    <a href="{{ '/' | relative_url }}" class="logo">
-        Tathagata Chakrabarti
-    </a>
-
-    <nav>
-        <a href="{{ '/' | relative_url }}#about">About</a>
-        <a href="{{ '/' | relative_url }}#expertise">Expertise</a>
-        <a href="{{ '/' | relative_url }}#projects">Projects</a>
-        <a href="{{ '/' | relative_url }}#contact">Contact</a>
-    </nav>
-</header>
-
-<main class="documentation-page">
-
-    <div class="documentation-container">
-
-        <div class="documentation-breadcrumb">
-            <a href="{{ '/' | relative_url }}">Home</a>
-            <span>/</span>
-            <a href="{{ '/docs/markdown-documentation/' | relative_url }}">
-                Markdown Documentation
-            </a>
-            {% unless page.name == "index.md" %}
-                <span>/</span>
-                <span>{{ page.title }}</span>
-            {% endunless %}
-        </div>
-
-        <article class="documentation-content">
-
-            <div class="documentation-label">
-                TECHNICAL WRITING PORTFOLIO
-            </div>
-
-            <h1>{{ page.title }}</h1>
-
-            {{ content }}
-
-        </article>
-
-        <div class="documentation-navigation">
-            <a href="{{ '/docs/markdown-documentation/' | relative_url }}">
-                ← Back to Documentation Home
-            </a>
-        </div>
-
-    </div>
-
+---
+layout: base
+---
+{% assign collection = site.data.projects | where: "key", page.project | first %}
+<main id="main" class="shell doc-shell" tabindex="-1">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ '/' | relative_url }}#projects">Projects</a>
+    {% if collection and page.name != 'index.md' %}
+      <span aria-hidden="true">/</span>
+      <a href="{{ collection.url | relative_url }}">{{ collection.title }}</a>
+    {% endif %}
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ page.title | escape }}</span>
+  </nav>
+  <article class="document">
+    {{ content }}
+    {% if page.source %}
+      <p class="source-link"><a href="{{ site.repository_url }}/blob/main/{{ page.path }}">View this page’s Markdown source</a></p>
+    {% endif %}
+  </article>
 </main>
-
-<footer>
-    <p>© 2026 Tathagata Chakrabarti. Built with HTML, CSS and GitHub Pages.</p>
-</footer>
-
-</body>
-</html>

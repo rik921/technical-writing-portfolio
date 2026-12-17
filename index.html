@@ -1,220 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio of Tathagata Chakrabarti, Technical Writer and Information Developer with seven years of experience.">
-    <title>Tathagata Chakrabarti | Technical Writer</title>
-    <link rel="stylesheet" href="assets/css/style.css">
-</head>
-
-<body>
-
-<header class="navbar">
-    <a href="#" class="logo">Tathagata Chakrabarti</a>
-
-    <nav>
-        <a href="#about">About</a>
-        <a href="#expertise">Expertise</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
-
-<main>
-
-    <section class="hero">
-        <div class="hero-content">
-            <p class="eyebrow">TECHNICAL WRITER · INFORMATION DEVELOPER</p>
-
-            <h1>Making complex technology <span>easier to understand.</span></h1>
-
-            <p class="intro">
-                Hi, I'm Tathagata Chakrabarti. I am a Technical Writer
-                with 7 years of experience creating clear, structured,
-                user-focused documentation for enterprise software
-                and B2B SaaS products.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#projects" class="btn primary">Explore My Work</a>
-                <a href="#contact" class="btn secondary">Get In Touch</a>
-            </div>
-
-            <div class="experience">
-                <strong>7+</strong>
-                <span>Years of Technical Writing Experience</span>
-            </div>
+---
+layout: base
+---
+<main id="main" tabindex="-1">
+  <section class="hero">
+    <div class="shell hero-grid">
+      <div>
+        <p class="eyebrow">Technical Writer · Information Developer</p>
+        <h1>Making complex technology easier to understand.</h1>
+        <p class="intro">I’m Tathagata Chakrabarti, a technical writer with 7+ years of experience creating structured, user-focused documentation for enterprise software and B2B SaaS.</p>
+        <div class="actions">
+          <a class="button primary" href="#projects">Explore writing samples</a>
+          <a class="button secondary" href="{{ site.repository_url }}">View GitHub repository</a>
         </div>
-
-        <div class="hero-visual">
-            <div class="visual-card">
-                <div class="code-header">
-                    <span></span><span></span><span></span>
-                    <small>documentation.md</small>
-                </div>
-                <div class="code-content">
-                    <p class="muted"># Documentation that works</p>
-                    <p><span class="purple">##</span> Understand the product</p>
-                    <p><span class="purple">##</span> Simplify complexity</p>
-                    <p><span class="purple">##</span> Empower users</p>
-                    <br>
-                    <p class="green">Documentation = Clarity</p>
-                </div>
-            </div>
-            <div class="floating-tag">Clear. Structured. User-focused.</div>
-        </div>
-    </section>
-
-    <section class="section about" id="about">
-        <p class="eyebrow">ABOUT ME</p>
-        <h2>Bridging the gap between technology and people.</h2>
-
-        <p>
-            I specialize in transforming complex technical concepts
-            into accessible and actionable information. My experience
-            spans enterprise software, SaaS products, product
-            documentation, and information development.
-        </p>
-
-        <p>
-            I believe great documentation is more than just writing.
-            It is about understanding users, collaborating with
-            engineering and product teams, and delivering information
-            that helps people accomplish their goals.
-        </p>
-    </section>
-
-    <section class="section expertise" id="expertise">
-        <p class="eyebrow">WHAT I DO</p>
-        <h2>Areas of expertise</h2>
-
-        <div class="expertise-grid">
-            <article class="expertise-card">
-                <h3>Technical Documentation</h3>
-                <p>User guides, administrator guides, product documentation and feature documentation.</p>
-            </article>
-
-            <article class="expertise-card">
-                <h3>API Documentation</h3>
-                <p>API references, endpoint explanations, request examples and integration guides.</p>
-            </article>
-
-            <article class="expertise-card">
-                <h3>Information Development</h3>
-                <p>Information architecture, structured content and documentation lifecycle management.</p>
-            </article>
-
-            <article class="expertise-card">
-                <h3>Knowledge Management</h3>
-                <p>Knowledge base articles, troubleshooting guides and self-service documentation.</p>
-            </article>
-
-            <article class="expertise-card">
-                <h3>Documentation Workflows</h3>
-                <p>Markdown, Git, GitHub, version control and collaborative authoring.</p>
-            </article>
-
-            <article class="expertise-card">
-                <h3>Content Quality</h3>
-                <p>Editorial reviews, technical accuracy, consistency and documentation standards.</p>
-            </article>
-        </div>
-    </section>
-
-    
-<section class="section projects" id="projects">
-    
-<section class="section projects" id="projects">
-
-    <p class="eyebrow">MY DOCUMENTATION PORTFOLIO</p>
-
-    <h2>Markdown & Docs-as-Code</h2>
-
-    <p class="section-intro">
-        Practical demonstrations of Markdown authoring,
-        technical documentation standards, Git workflows,
-        and modern Docs-as-Code practices.
-    </p>
-
-    <div class="project-grid">
-
-        <article class="project-card">
-            <span class="project-type">MARKDOWN AUTHORING</span>
-            <h3>Markdown Documentation</h3>
-            <p>
-                Explore Markdown fundamentals, formatting
-                conventions and structured content.
-            </p>
-            <a href="docs/markdown-documentation/">
-                Explore Documentation →
-            </a>
-        </article>
-
-        <article class="project-card">
-            <span class="project-type">VERSION CONTROL</span>
-            <h3>GitHub Documentation Workflow</h3>
-            <p>
-                Explore version control, Git workflows,
-                commits and collaborative reviews.
-            </p>
-            <a href="docs/markdown-documentation/github-workflow.html">
-                Explore GitHub Workflow →
-            </a>
-        </article>
-
-        <article class="project-card">
-            <span class="project-type">CONTENT STANDARDS</span>
-            <h3>Technical Documentation Formatting</h3>
-            <p>
-                Explore formatting conventions,
-                heading structures, tables and lists.
-            </p>
-            <a href="docs/markdown-documentation/formatting-guide.html">
-                Explore Formatting Guide →
-            </a>
-        </article>
-
+      </div>
+      <aside class="pipeline" aria-label="Portfolio workflow">
+        <h2>How this portfolio is built</h2>
+        <ol>
+          <li><span>Author</span><small>Markdown · YAML · VS Code</small></li>
+          <li><span>Review</span><small>Git branches · GitHub pull requests</small></li>
+          <li><span>Validate</span><small>Jekyll build · automated link checks</small></li>
+          <li><span>Publish</span><small>GitHub Pages</small></li>
+        </ol>
+      </aside>
     </div>
-
-</section>
-
-    <section class="section tools">
-        <p class="eyebrow">MY TOOLKIT</p>
-        <h2>Tools and technologies</h2>
-
-        <div class="tool-list">
-            <span>Markdown</span>
-            <span>Git</span>
-            <span>GitHub</span>
-            <span>Visual Studio Code</span>
-            <span>HTML5</span>
-            <span>CSS3</span>
-            <span>API Documentation</span>
-            <span>Structured Authoring</span>
-        </div>
-    </section>
-
-    <section class="contact" id="contact">
-        <p class="eyebrow">LET'S CONNECT</p>
-        <h2>Good documentation creates better experiences.</h2>
-        <p>
-            Interested in discussing technical writing,
-            information development or documentation projects?
-            Let's connect.
-        </p>
-
-        <a href="https://github.com/rik921"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="btn primary">Visit My GitHub Profile</a>
-    </section>
-
+  </section>
+  <section id="projects" class="section shell" aria-labelledby="projects-title">
+    <h2 id="projects-title">Documentation projects</h2>
+    <div class="cards">
+      {% for project in site.data.projects %}
+      <article class="card">
+        <p class="eyebrow">{{ project.type }}</p>
+        <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+        <p>{{ project.summary }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section id="expertise" class="section tinted" aria-labelledby="expertise-title">
+    <div class="shell">
+      <h2 id="expertise-title">Areas of expertise</h2>
+      <dl class="skills">
+        <div><dt>Docs-as-code</dt><dd>Markdown, YAML front matter, Git, GitHub, Visual Studio Code, Jekyll layouts and includes, GitHub Pages, HTML, and CSS.</dd></div>
+        <div><dt>Developer documentation</dt><dd>REST and JSON, authentication, request and response examples, Postman, and Swagger/OpenAPI.</dd></div>
+        <div><dt>Product and knowledge documentation</dt><dd>User and administrator guides, feature documentation, troubleshooting, and self-service knowledge bases.</dd></div>
+        <div><dt>Information development and quality</dt><dd>Information architecture, structured authoring, documentation lifecycle management, editorial review, and technical validation.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="about" class="section shell copy" aria-labelledby="about-title">
+    <h2 id="about-title">About me</h2>
+    <p>I specialize in making enterprise software and SaaS easier to use through clear, accurate documentation. I work with engineering and product teams to understand how a feature works, identify what readers need to do, and maintain the content as the product changes.</p>
+    <p>My work spans product, API, and support documentation. This portfolio demonstrates how I use Markdown, reusable layouts, pull requests, and publishing checks to maintain those kinds of content in a shared repository.</p>
+    <a href="{{ '/profile/' | relative_url }}">Read my professional profile</a>
+  </section>
+  <section id="contact" class="section tinted" aria-labelledby="contact-title">
+    <div class="shell">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>Connect with me about technical writing, information development, or documentation projects.</p>
+      <div class="actions">
+        <a class="button primary" href="https://github.com/rik921">Visit my GitHub profile</a>
+      </div>
+    </div>
+  </section>
 </main>
-
-<footer>
-    <p>© 2026 Tathagata Chakrabarti. Built with HTML, CSS and GitHub Pages.</p>
-</footer>
-
-</body>
-</html>

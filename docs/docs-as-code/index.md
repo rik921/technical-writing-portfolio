@@ -2,6 +2,7 @@
 title: Docs-as-Code
 slug: docs-as-code
 status: publish
+project: docs-as-code
 ---
 
 # Docs-as-Code
@@ -79,3 +80,7 @@ Approved documentation changes can trigger automated build and publishing workfl
 ---
 
 *Independent portfolio project demonstrating Docs-as-Code concepts and workflows.*
+
+## From change request to published page
+
+See [Publishing and quality checks](publishing-workflow.html) for the branch, review, validation, and GitHub Pages workflow used by this portfolio.

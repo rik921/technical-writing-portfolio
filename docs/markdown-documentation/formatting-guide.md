@@ -2,6 +2,7 @@
 title: Technical Documentation Formatting Guide
 slug: technical-documentation-formatting-guide
 status: publish
+project: markdown-documentation
 ---
 
 # Technical Documentation Formatting Guide
