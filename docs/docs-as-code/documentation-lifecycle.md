@@ -1,3 +1,8 @@
+---
+title: Documentation Lifecycle in a Docs-as-Code Environment
+project: docs-as-code
+---
+
 # Documentation Lifecycle in a Docs-as-Code Environment
 
 ## Overview

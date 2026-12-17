@@ -2,6 +2,7 @@
 title: GitHub Documentation Workflow
 slug: github-documentation-workflow
 status: publish
+project: markdown-documentation
 ---
 
 # GitHub Documentation Workflow

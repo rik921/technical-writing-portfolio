@@ -2,6 +2,7 @@
 title: Markdown Basics
 slug: markdown-basics
 status: publish
+project: markdown-documentation
 ---
 
 # Markdown Basics

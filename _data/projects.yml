@@ -1,0 +1,25 @@
+- key: docs-as-code
+  title: Docs-as-Code Workflow
+  type: Documentation engineering
+  summary: Follow a documentation change from planning and branch-based review to automated validation and GitHub Pages.
+  url: /docs/docs-as-code/
+- key: markdown-documentation
+  title: Markdown Documentation
+  type: Structured authoring
+  summary: Browse Markdown fundamentals, a technical documentation style guide, and a GitHub workflow tutorial.
+  url: /docs/markdown-documentation/
+- key: api
+  title: REST API Developer Guide
+  type: API documentation
+  summary: Authenticate, create an upload session, and interpret HTTP responses for the sample CloudVault API.
+  url: /docs/api/
+- key: product
+  title: SaaS Product User Guide
+  type: Product documentation
+  summary: Set up a CloudVault workspace, invite teammates, and verify their access.
+  url: /docs/product/
+- key: troubleshooting
+  title: Knowledge Base Articles
+  type: Troubleshooting
+  summary: Diagnose a failed upload or a missing invitation using symptom-based resolution steps.
+  url: /docs/troubleshooting/
