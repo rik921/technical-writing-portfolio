@@ -16,10 +16,10 @@
 - key: product
   title: SaaS Product User Guide
   type: Product documentation
-  summary: Set up a CloudVault workspace, invite teammates, and verify their access.
+  summary: Collect client documents in ShareFile with a file request, a designated upload folder, and a receipt check.
   url: /docs/product/
 - key: troubleshooting
   title: Knowledge Base Articles
   type: Troubleshooting
-  summary: Diagnose a failed upload or a missing invitation using symptom-based resolution steps.
+  summary: Troubleshoot ShareFile request access, failed uploads, and missing files or notifications.
   url: /docs/troubleshooting/
