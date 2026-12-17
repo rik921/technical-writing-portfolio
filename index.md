@@ -1,6 +1,12 @@
+---
+title: Professional Profile
+layout: default
+permalink: /profile/
+---
+
 # Tathagata Chakrabarti
 
-### Technical Writer | Information Developer | Documentation Specialist
+**Technical Writer | Information Developer | Documentation Specialist**
 
 Welcome to my technical writing portfolio.
 
@@ -52,8 +58,8 @@ I believe effective technical documentation should be:
 
 ## Connect With Me
 
-- GitHub: <https://github.com/rikchakrabarti>
-- LinkedIn: <https://www.linkedin.com/in/tathagata-chakrabarti15892>
+- GitHub: <https://github.com/rik921>
+<!-- Prior LinkedIn URL: https://www.linkedin.com/in/tathagata-chakrabarti15892 -->
 
 ---
 
