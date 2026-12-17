@@ -52,4 +52,4 @@ Send the raw file bytes to `uploadUrl` with `PUT` before `expiresAt`. Omit the A
 | `429 Too Many Requests` | The service rate-limited the request. | Wait for the interval in the `Retry-After` response header. |
 
 - [Read the OpenAPI description](openapi.yml)
-- [Troubleshoot a CloudVault upload](../troubleshooting/#file-upload-fails)
+- [Troubleshoot a CloudVault upload](../troubleshooting/cloudvault.html#file-upload-fails)
