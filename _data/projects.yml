@@ -11,7 +11,7 @@
 - key: api
   title: REST API Developer Guide
   type: API documentation
-  summary: Authenticate, create an upload session, and interpret HTTP responses for the sample CloudVault API.
+  summary: Create an upload session, send file bytes to a signed URL, and verify receipt with cURL and OpenAPI.
   url: /docs/api/
 - key: product
   title: SaaS Product User Guide

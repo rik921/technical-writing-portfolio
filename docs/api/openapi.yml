@@ -1,24 +1,26 @@
 openapi: 3.0.3
 info:
-  title: CloudVault Upload Sessions
+  title: CloudVault File Upload API
   version: 1.0.0
-  description: Fictional API contract for an independent documentation sample.
+  description: Fictional REST API for a technical writing sample. The example hosts do not run a live service.
 servers:
   - url: https://api.cloudvault.example/v1
+security:
+  - bearerAuth: []
 paths:
   /workspaces/{workspaceId}/uploads:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
     post:
       operationId: createUploadSession
       summary: Create an upload session
-      security:
-        - bearerAuth: []
+      description: Keys are scoped to the workspace and retained for 24 hours. The same key and body return the original response.
       parameters:
-        - name: workspaceId
-          in: path
+        - name: Idempotency-Key
+          in: header
           required: true
-          schema:
-            type: string
-          example: ws_123
+          schema: {type: string, minLength: 1, maxLength: 128}
+          example: 13b17312-fa54-4e53-a321-ef8f06ddd9e2
       requestBody:
         required: true
         content:
@@ -30,55 +32,166 @@ paths:
                 fileName:
                   type: string
                   minLength: 1
-                  example: release-notes.pdf
+                  maxLength: 255
+                  description: Display name without directory components.
                 sizeBytes:
                   type: integer
                   minimum: 1
                   maximum: 104857600
-                  example: 24576
+            example: {fileName: sample.txt, sizeBytes: 13}
       responses:
         '201':
-          description: Upload session created
+          description: Upload session created or original response replayed
           content:
             application/json:
               schema:
                 type: object
                 required: [id, status, uploadUrl, expiresAt]
                 properties:
-                  id:
-                    type: string
-                  status:
-                    type: string
-                    enum: [pending]
-                  uploadUrl:
-                    type: string
-                    format: uri
-                  expiresAt:
-                    type: string
-                    format: date-time
+                  id: {type: string}
+                  status: {type: string, enum: [pending]}
+                  uploadUrl: {type: string, format: uri}
+                  expiresAt: {type: string, format: date-time}
               example:
                 id: upl_9g3
                 status: pending
-                uploadUrl: https://uploads.cloudvault.example/u/upl_9g3
-                expiresAt: '2026-12-17T10:15:00Z'
-        '400':
-          description: Invalid request body
-        '401':
-          description: Missing or invalid bearer token
-        '403':
-          description: Insufficient permission
-        '404':
-          description: Workspace not found
-        '429':
-          description: Rate limit exceeded
-          headers:
-            Retry-After:
-              description: Seconds to wait before retrying
+                uploadUrl: https://uploads.cloudvault.example/u/upl_9g3?signature=example
+                expiresAt: '2030-01-01T12:15:00Z'
+        '400': {$ref: '#/components/responses/BadRequest'}
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '409':
+          description: IDEMPOTENCY_CONFLICT. The key was used with a different request body.
+          content: &error_content
+            application/json:
+              schema: {$ref: '#/components/schemas/Error'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /workspaces/{workspaceId}/uploads/{uploadId}:
+    parameters:
+      - $ref: '#/components/parameters/WorkspaceId'
+      - $ref: '#/components/parameters/UploadId'
+    get:
+      operationId: getUploadStatus
+      summary: Read upload session status
+      responses:
+        '200':
+          description: Current upload session status
+          content:
+            application/json:
               schema:
-                type: integer
-                minimum: 1
+                oneOf:
+                  - type: object
+                    required: [id, status, expiresAt]
+                    properties:
+                      id: {type: string}
+                      status: {type: string, enum: [pending, expired]}
+                      expiresAt: {type: string, format: date-time}
+                  - type: object
+                    required: [id, status, fileId, expiresAt]
+                    properties:
+                      id: {type: string}
+                      status: {type: string, enum: [uploaded]}
+                      fileId: {type: string}
+                      expiresAt: {type: string, format: date-time}
+              example:
+                id: upl_9g3
+                status: uploaded
+                fileId: fil_7a2
+                expiresAt: '2030-01-01T12:15:00Z'
+        '401': {$ref: '#/components/responses/Unauthorized'}
+        '403': {$ref: '#/components/responses/Forbidden'}
+        '404': {$ref: '#/components/responses/NotFound'}
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '503': {$ref: '#/components/responses/Unavailable'}
+  /u/{uploadId}:
+    put:
+      operationId: uploadFileBytes
+      summary: Send bytes to the signed upload URL
+      description: Use the exact uploadUrl from session creation, including its query string. Send the bytes without the API bearer token.
+      servers:
+        - url: https://uploads.cloudvault.example
+      security:
+        - uploadSignature: []
+      parameters:
+        - $ref: '#/components/parameters/UploadId'
+      requestBody:
+        required: true
+        content:
+          application/octet-stream:
+            schema:
+              type: string
+              format: binary
+              description: Raw bytes of the file declared in the upload session.
+      responses:
+        '204':
+          description: Upload complete. The response has no body.
+        '400':
+          description: SIZE_MISMATCH. The byte count differs from the upload session.
+          content: *error_content
+        '403':
+          description: UPLOAD_URL_INVALID. The signed URL is invalid or expired.
+          content: *error_content
+        '409':
+          description: ALREADY_UPLOADED. The session already contains a completed file.
+          content: *error_content
+        '415':
+          description: UNSUPPORTED_MEDIA_TYPE. The upload requires application/octet-stream.
+          content: *error_content
+        '429': {$ref: '#/components/responses/RateLimited'}
+        '503': {$ref: '#/components/responses/Unavailable'}
 components:
   securitySchemes:
     bearerAuth:
       type: http
       scheme: bearer
+    uploadSignature:
+      type: apiKey
+      in: query
+      name: signature
+  parameters:
+    WorkspaceId:
+      name: workspaceId
+      in: path
+      required: true
+      schema: {type: string}
+      example: ws_123
+    UploadId:
+      name: uploadId
+      in: path
+      required: true
+      schema: {type: string}
+      example: upl_9g3
+  schemas:
+    Error:
+      type: object
+      required: [code, message, requestId]
+      properties:
+        code: {type: string}
+        message: {type: string}
+        requestId: {type: string}
+  responses:
+    BadRequest:
+      description: INVALID_REQUEST. One or more inputs failed validation.
+      content: *error_content
+    Unauthorized:
+      description: UNAUTHENTICATED. The bearer token is missing, invalid, or expired.
+      content: *error_content
+    Forbidden:
+      description: FORBIDDEN. The caller lacks permission for the workspace or operation.
+      content: *error_content
+    NotFound:
+      description: NOT_FOUND. The workspace or upload session was not found.
+      content: *error_content
+    RateLimited:
+      description: RATE_LIMITED. The request was throttled.
+      headers:
+        Retry-After:
+          description: Seconds to wait before retrying.
+          required: true
+          schema: {type: integer, minimum: 1}
+      content: *error_content
+    Unavailable:
+      description: UNAVAILABLE. The service could not process the request temporarily.
+      content: *error_content
