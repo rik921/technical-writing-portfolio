@@ -5,12 +5,11 @@ layout: base
   <section class="hero">
     <div class="shell hero-grid">
       <div>
-        <p class="eyebrow">Technical Writer · Information Developer</p>
-        <h1>Making complex technology easier to understand.</h1>
+        <h1>Making complex technology <span>easier to understand.</span></h1>
         <p class="intro">I’m Tathagata Chakrabarti, a technical writer with 7+ years of experience creating structured, user-focused documentation for enterprise software and B2B SaaS.</p>
         <div class="actions">
-          <a class="button primary" href="#projects">Explore writing samples</a>
-          <a class="button secondary" href="{{ site.repository_url }}">View GitHub repository</a>
+          <a class="button primary" href="#projects">Explore writing samples <span class="arrow-down" aria-hidden="true"></span></a>
+          <a class="button secondary" href="{{ site.repository_url }}">View GitHub repository <span class="arrow-up" aria-hidden="true"></span></a>
         </div>
       </div>
       <aside class="pipeline" aria-label="Portfolio workflow">
@@ -31,6 +30,7 @@ layout: base
       <article class="card">
         <p class="eyebrow">{{ project.type }}</p>
         <h3><a href="{{ project.url | relative_url }}">{{ project.title }}</a></h3>
+        <span class="card-arrow" aria-hidden="true"><span class="arrow-up"></span></span>
         <p>{{ project.summary }}</p>
       </article>
       {% endfor %}
@@ -47,19 +47,21 @@ layout: base
       </dl>
     </div>
   </section>
-  <section id="about" class="section shell copy" aria-labelledby="about-title">
+  <section id="about" class="section shell about-grid" aria-labelledby="about-title">
     <h2 id="about-title">About me</h2>
-    <p>I specialize in making enterprise software and SaaS easier to use through clear, accurate documentation. I work with engineering and product teams to understand how a feature works, identify what readers need to do, and maintain the content as the product changes.</p>
-    <p>My work spans product, API, and support documentation. This portfolio demonstrates how I use Markdown, reusable layouts, pull requests, and publishing checks to maintain those kinds of content in a shared repository.</p>
-    <a href="{{ '/profile/' | relative_url }}">Read my professional profile</a>
+    <div class="copy">
+      <p>I specialize in making enterprise software and SaaS easier to use through clear, accurate documentation. I work with engineering and product teams to understand how a feature works, identify what readers need to do, and maintain the content as the product changes.</p>
+      <p>My work spans product, API, and support documentation. This portfolio demonstrates how I use Markdown, reusable layouts, pull requests, and publishing checks to maintain those kinds of content in a shared repository.</p>
+      <a href="{{ '/profile/' | relative_url }}">Read my professional profile</a>
+    </div>
   </section>
-  <section id="contact" class="section tinted" aria-labelledby="contact-title">
-    <div class="shell">
-      <h2 id="contact-title">Get in touch</h2>
-      <p>Connect with me about technical writing, information development, or documentation projects.</p>
-      <div class="actions">
-        <a class="button primary" href="https://github.com/rik921">Visit my GitHub profile</a>
+  <section id="contact" class="section shell" aria-labelledby="contact-title">
+    <div class="contact-panel">
+      <div>
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Connect with me about technical writing, information development, or documentation projects.</p>
       </div>
+      <a class="button primary" href="https://github.com/rik921">Visit my GitHub profile <span class="arrow-up" aria-hidden="true"></span></a>
     </div>
   </section>
 </main>
